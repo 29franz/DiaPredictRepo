@@ -1,0 +1,318 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 215 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    --primary: 201 96% 32%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 215 25% 25%;
+
+    --muted: 210 15% 94%;
+    --muted-foreground: 215 15% 45%;
+
+    --accent: 201 80% 92%;
+    --accent-foreground: 201 96% 25%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 20% 90%;
+    --input: 214 20% 90%;
+    --ring: 201 96% 32%;
+
+    --radius: 0.625rem;
+
+    /* Custom Clinical Colors */
+    --risk-low: 142 76% 36%;
+    --risk-low-bg: 142 76% 95%;
+    --risk-medium: 38 92% 50%;
+    --risk-medium-bg: 38 92% 95%;
+    --risk-high: 0 84% 60%;
+    --risk-high-bg: 0 84% 95%;
+
+    --clinical-blue: 201 96% 32%;
+    --clinical-blue-light: 201 80% 92%;
+    --clinical-navy: 215 50% 20%;
+
+    /* Chart Colors */
+    --chart-1: 201 96% 32%;
+    --chart-2: 142 76% 36%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 0 84% 60%;
+    --chart-5: 262 83% 58%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 215 25% 25%;
+    --sidebar-primary: 201 96% 32%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 201 80% 92%;
+    --sidebar-accent-foreground: 201 96% 25%;
+    --sidebar-border: 214 20% 90%;
+    --sidebar-ring: 201 96% 32%;
+  }
+
+  .dark {
+    --background: 215 30% 8%;
+    --foreground: 210 20% 95%;
+
+    --card: 215 30% 12%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 215 30% 12%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 201 90% 50%;
+    --primary-foreground: 215 30% 8%;
+
+    --secondary: 215 25% 18%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 215 25% 18%;
+    --muted-foreground: 215 15% 60%;
+
+    --accent: 201 50% 20%;
+    --accent-foreground: 201 90% 70%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 25% 20%;
+    --input: 215 25% 20%;
+    --ring: 201 90% 50%;
+
+    --risk-low: 142 70% 45%;
+    --risk-low-bg: 142 50% 15%;
+    --risk-medium: 38 85% 55%;
+    --risk-medium-bg: 38 50% 15%;
+    --risk-high: 0 75% 55%;
+    --risk-high-bg: 0 50% 15%;
+
+    --clinical-blue: 201 90% 50%;
+    --clinical-blue-light: 201 50% 20%;
+    --clinical-navy: 215 40% 85%;
+
+    --sidebar-background: 215 30% 10%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 201 90% 50%;
+    --sidebar-primary-foreground: 215 30% 8%;
+    --sidebar-accent: 201 50% 20%;
+    --sidebar-accent-foreground: 201 90% 70%;
+    --sidebar-border: 215 25% 20%;
+    --sidebar-ring: 201 90% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .clinical-card {
+    @apply bg-card rounded-xl border border-border shadow-sm;
+  }
+
+  .clinical-card-hover {
+    @apply clinical-card transition-all duration-200 hover:shadow-md hover:border-primary/20;
+  }
+
+  .risk-badge-low {
+    @apply bg-[hsl(var(--risk-low-bg))] text-[hsl(var(--risk-low))] font-medium px-2.5 py-1 rounded-full text-xs;
+  }
+
+  .risk-badge-medium {
+    @apply bg-[hsl(var(--risk-medium-bg))] text-[hsl(var(--risk-medium))] font-medium px-2.5 py-1 rounded-full text-xs;
+  }
+
+  .risk-badge-high {
+    @apply bg-[hsl(var(--risk-high-bg))] text-[hsl(var(--risk-high))] font-medium px-2.5 py-1 rounded-full text-xs;
+  }
+
+  .metric-value {
+    @apply font-mono text-2xl font-semibold text-foreground;
+  }
+
+  .metric-label {
+    @apply text-sm text-muted-foreground font-medium;
+  }
+
+  .input-clinical {
+    @apply h-11 rounded-lg border-border bg-background focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all;
+  }
+
+  .btn-clinical {
+    @apply h-11 px-6 rounded-lg font-medium transition-all duration-200;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .pulse-alert {
+    animation: pulseAlert 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulseAlert {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  .gradient-clinical {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(201 96% 40%) 100%);
+  }
+}
+
+/* ============================================
+   REMOVE UNWANTED DASHBOARD ELEMENTS
+   Add this at the end of the file
+   ============================================ */
+
+/* Hide ALL search bars */
+.search-bar,
+.search-container,
+.search-input,
+.nav-search,
+[class*="search"],
+[class*="Search"],
+input[type="search"] {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  opacity: 0 !important;
+  position: absolute !important;
+  left: -9999px !important;
+}
+
+/* Hide ALL notification elements */
+.notification-bell,
+.notification-icon,
+.notification-container,
+.bell-icon,
+.notification-wrapper,
+[class*="notification"],
+[class*="Notification"],
+[class*="notif"],
+[class*="Notif"],
+[class*="alert"],
+[class*="Alert"] {
+  display: none !important;
+}
+
+/* Hide ALL time displays */
+.time-display,
+.clock-display,
+.current-time,
+.time-container,
+[class*="time"]:not(.time-input):not([class*="timeout"]),
+[class*="Time"]:not(.time-input) {
+  display: none !important;
+}
+
+/* Hide ALL calendar/date displays */
+.calendar-display,
+.date-display,
+.date-picker,
+.current-date,
+[class*="calendar"],
+[class*="Calendar"],
+[class*="date"]:not(.date-input),
+[class*="Date"]:not(.date-input) {
+  display: none !important;
+}
+
+/* Hide ALL WiFi/connection status */
+.wifi-status,
+.connection-status,
+.network-status,
+.wifi-indicator,
+[class*="wifi"],
+[class*="Wifi"],
+[class*="connection"],
+[class*="Connection"],
+[class*="network"],
+[class*="Network"] {
+  display: none !important;
+}
+
+/* Hide common header utility sections */
+.header-utilities,
+.top-right-container,
+.utility-icons,
+.nav-utilities,
+.header-tools,
+.toolbar {
+  display: none !important;
+}
+
+/* Specific common class names from templates */
+.MuiInputBase-root input[type="search"],  /* Material-UI search */
+.ant-input-search,                         /* Ant Design search */
+.bp4-input-group input[type="search"],     /* Blueprint search */
+.chakra-input__group input[type="search"], /* Chakra UI search */
+[data-testid="search-bar"],                /* Common test IDs */
+[aria-label*="search"],                    /* ARIA labels with search */
+[aria-label*="Search"],
+button[aria-label*="notification"],
+button[aria-label*="Notification"],
+svg[aria-label*="bell"],
+svg[aria-label*="Bell"] {
+  display: none !important;
+}
+
+/* Adjust header layout after removing elements */
+header, 
+.header,
+.app-header,
+.main-header {
+  justify-content: flex-start !important;
+  padding-right: 0 !important;
+}
+
+/* Remove any flex space that was for these elements */
+.spacer,
+.flex-spacer,
+.grow {
+  display: none !important;
+}
